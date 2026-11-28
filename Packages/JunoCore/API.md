@@ -185,6 +185,17 @@ public enum PSI {
                               myBuckets: [PlaceBucket]) -> RevealResult
 }
 ```
+PSI flow in the extension:
+```swift
+// Sender, compose:  let (inv, secret) = try PSI.makeInvite(...); try BucketCache.shared.savePSISecret(secret)
+//                   message.url = JunoMessage.psiInvite(inv).url
+// Receiver taps:    let (resp, state) = try PSI.respond(to: inv, ...); try cache.savePSIReceiverState(state)
+//                   reply.url = JunoMessage.psiResponse(resp).url          // bubble shows "unsealing..."
+// Sender sees psi2: let secret = cache.loadPSISecret(inviteID: resp.inviteID)!
+//                   let (fin, mine) = try PSI.finish(response: resp, secret: secret, myBuckets: ...)
+//                   reply.url = JunoMessage.psiFinish(fin).url             // sender can reveal `mine` now
+// Receiver sees psi3: PSI.reveal(finish: fin, state: cache.loadPSIReceiverState(inviteID: fin.inviteID)!, myBuckets: ...)
+```
 Persist secrets with `BucketCache.shared.savePSISecret(_:)` / `loadPSISecret(inviteID:)` and
 `savePSIReceiverState(_:)` / `loadPSIReceiverState(inviteID:)`.
 
@@ -213,6 +224,8 @@ public enum Timeline {
     /// cross-person timing, so copy falls back to "Both here in Aug 2019").
     public static func nearMisses(from result: RevealResult,
                                   detail: ((PlaceBucket) -> NearMissDetail?)? = nil) -> [NearMiss]
+    public static func nearMiss(_ bucket: PlaceBucket, detail: NearMissDetail?) -> NearMiss
+    /// A summary card, one card per near miss, and a closing "next time" card.
     public static func cards(for nearMisses: [NearMiss], friendName: String) -> [ConversationCard]
 }
 ```
@@ -262,10 +275,11 @@ public struct ScanProgress: Sendable, Hashable {       // available on all platf
     public var snapshot: BucketSnapshot?               // set when phase == .done
 }
 public final class PhotoScanner: Sendable {
+    public typealias CountryResolver = @Sendable (_ latitude: Double, _ longitude: Double) -> String?  // alpha-2
     /// countryResolver: optional offline lookup, e.g. ClayGlobe:
     ///   { lat, lon in GlobeManager.countryCode(latitude: lat, longitude: lon).flatMap(Countries.alpha2(fromAlpha3:)) }
     public init(cache: BucketCache = .shared, ownerName: String = "You", homeCountry: String? = nil,
-                countryResolver: (@Sendable (Double, Double) -> String?)? = nil,
+                countryResolver: CountryResolver? = nil,
                 maxGeocodes: Int = 40)
     public static func requestAccess() async -> Bool
     public func scan() -> AsyncStream<ScanProgress>    // saves to cache before yielding .done
@@ -295,6 +309,11 @@ public enum DemoSeed: String, CaseIterable {
 The 7 crossings: New York Dec 2018, Lisbon Aug 2019, London Feb 2020, Paris Sep 2021,
 Barcelona Jul 2022, Tokyo Apr 2023, Bali Jan 2024. Shared countries (8): ES, FR, GB, ID, IT, JP, PT, US
 (both went to Italy, but at different times and places, so it is a shared country, not a crossing).
+
+Launch arguments reach only the process they are set on. For the Messages simulator, put
+`-demoSeed sender` or `-demoSeed receiver` (and `-psi` if wanted) on the **JunoMessages extension
+scheme's** Run arguments, or set env `JUNO_DEMO_SEED`. Alternatively the app can write a seed
+into the shared cache: `try BucketCache.shared.save(DemoSeed.receiver.snapshot)`.
 
 ### Helpers
 ```swift
