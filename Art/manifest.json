@@ -46,15 +46,15 @@
     },
     {
       "name": "Maya",
-      "face": "faces/pink-2.png"
+      "face": "faces/pink-1.png"
     },
     {
       "name": "Leo",
-      "face": "faces/green-1.png"
+      "face": "faces/green-2.png"
     },
     {
       "name": "Sofia",
-      "face": "faces/purple-3.png"
+      "face": "faces/purple-1.png"
     },
     {
       "name": "Kenji",
@@ -406,7 +406,7 @@
       "source": "OnlyBills 3D faces (copied by coordinator)"
     },
     "face_maya": {
-      "file": "faces/pink-2.png",
+      "file": "faces/pink-1.png",
       "kind": "friendFace",
       "friend": "Maya",
       "width": 360,
@@ -414,7 +414,7 @@
       "source": "OnlyBills 3D faces (copied by coordinator)"
     },
     "face_leo": {
-      "file": "faces/green-1.png",
+      "file": "faces/green-2.png",
       "kind": "friendFace",
       "friend": "Leo",
       "width": 360,
@@ -422,7 +422,7 @@
       "source": "OnlyBills 3D faces (copied by coordinator)"
     },
     "face_sofia": {
-      "file": "faces/purple-3.png",
+      "file": "faces/purple-1.png",
       "kind": "friendFace",
       "friend": "Sofia",
       "width": 360,
