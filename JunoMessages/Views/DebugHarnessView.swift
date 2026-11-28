@@ -32,7 +32,7 @@ struct DebugHarnessView: View {
                 Toggle("Show the full reveal", isOn: $showsExpanded)
                 if showsExpanded {
                     FullReveal(content: .sample, onPrompt: { _ in })
-                        .frame(height: 1500)
+                        .frame(height: 700)
                         .clipShape(RoundedRectangle(cornerRadius: 24))
                 }
             }

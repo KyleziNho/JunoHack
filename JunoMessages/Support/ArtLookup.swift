@@ -66,7 +66,7 @@ enum JunoArt: String, CaseIterable {
             for b in slug.utf8 { h = (h ^ UInt32(b)) &* 16777619 }
             file = all[Int(h % UInt32(all.count))]
         }
-        return ArtCache.image(catalog: ["face-\(file)"], files: ["\(file).png"], maxPixels: 240)
+        return ArtCache.image(catalog: ["face-\(slug)", "face-\(file)"], files: ["\(file).png"], maxPixels: 240)
     }
 }
 

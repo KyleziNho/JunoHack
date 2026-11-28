@@ -37,6 +37,13 @@ enum DemoSettings {
         set { defaults.set(newValue.rawValue, forKey: choiceKey) }
     }
 
+    /// Opt-in three-turn ECDH-PSI (`-psi` on the JunoMessages scheme, or the
+    /// hidden toggle). The hash mode stays the hero path.
+    static var usePSI: Bool {
+        get { PSI.isEnabled || defaults.bool(forKey: "messages.psiMode") }
+        set { defaults.set(newValue, forKey: "messages.psiMode") }
+    }
+
     static var isSimulator: Bool {
         #if targetEnvironment(simulator)
         true
@@ -112,7 +119,7 @@ enum RevealStore {
 
     /// Forget every invite (hidden toggle: "Reset bubbles").
     static func reset() {
-        for key in d.dictionaryRepresentation().keys where key.hasPrefix("messages.") && key != "messages.seedChoice" {
+        for key in d.dictionaryRepresentation().keys where key.hasPrefix("messages.") && key != "messages.seedChoice" && key != "messages.psiMode" {
             d.removeObject(forKey: key)
         }
     }

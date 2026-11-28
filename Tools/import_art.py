@@ -6,8 +6,8 @@ Juno/Design/ArtLibrary.swift). Re-run any time art changes.
   Art/photos/crossing_<city>.jpg         -> stamp-<city>
   Art/photos/crossing_<city>_friend.jpg  -> stamp-<city>-friend
   Art/faces/<colour>-<n>.png             -> face-<colour>-<n>  (the 24 OnlyBills 3D faces;
-                                            You blue-1, Maya pink-2, Leo green-1,
-                                            Sofia purple-3, Kenji orange-2)
+                                            plus face-<name> aliases taken from
+                                            Art/manifest.json "friends")
   Art/textures/paper_cream.jpg           -> paper
   Art/props/prop_<x>.png                 -> prop-<x>
   Art/icons/app_icon_globe_a.png         -> AppIcon (alpha flattened)
@@ -52,6 +52,15 @@ def main():
         m = re.match(r"([a-z]+-[0-9])\.png$", f)
         if m:
             done.append(imageset(f"face-{m.group(1)}", os.path.join(faces, f), 240))
+    # Per-person aliases from the manifest (the source of truth): face-you, face-maya, ...
+    manifest = os.path.join(ART, "manifest.json")
+    if os.path.exists(manifest):
+        with open(manifest) as f:
+            people = json.load(f).get("friends", [])
+        for p in people:
+            face = p.get("face")
+            if face and os.path.exists(os.path.join(ART, face)):
+                done.append(imageset(f"face-{p['name'].lower()}", os.path.join(ART, face), 240))
     paper = os.path.join(ART, "textures", "paper_cream.jpg")
     if os.path.exists(paper):
         done.append(imageset("paper", paper, 1200))

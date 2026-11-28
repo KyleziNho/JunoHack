@@ -33,9 +33,9 @@ enum BubbleImages {
 struct SealedPoster: View {
     var body: some View {
         ZStack {
-            LuminousBackdrop()
+            NightBackdrop()
             EnvelopeArt()
-                .frame(width: 210)
+                .frame(width: 220)
                 .shadow(color: .black.opacity(0.22), radius: 14, y: 10)
         }
         .clipped()
@@ -48,15 +48,11 @@ struct RevealedPoster: View {
     var body: some View {
         ZStack {
             NightBackdrop()
-            HStack(spacing: 10) {
-                ArtImage(art: .icon, contentMode: .fill) { Text("🌍").font(.system(size: 80)) }
-                    .frame(width: 130, height: 130)
-                    .clipShape(RoundedRectangle(cornerRadius: 28))
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("\(count)").font(JM.rounded(64, .heavy)).foregroundStyle(.white)
-                    Text(count == 1 ? "crossing" : "crossings").font(JM.rounded(20, .bold)).foregroundStyle(.white.opacity(0.85))
-                }
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("\(count)").font(JM.rounded(72, .heavy))
+                Text(count == 1 ? "crossing" : "crossings").font(JM.rounded(26, .bold)).opacity(0.85)
             }
+            .foregroundStyle(.white)
         }
         .clipped()
     }

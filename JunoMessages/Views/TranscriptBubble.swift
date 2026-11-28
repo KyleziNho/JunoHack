@@ -9,8 +9,8 @@ enum BubbleMetrics {
         let w = min(maxWidth > 0 ? maxWidth : width, width)
         switch phase {
         case .compose: return CGSize(width: w, height: 200)
-        case .waiting, .sealed: return CGSize(width: w, height: 236)
-        case .scratch, .revealed: return CGSize(width: w, height: 344)
+        case .waiting, .sealed, .unlocking, .unlock: return CGSize(width: w, height: 236)
+        case .scratch, .revealed: return CGSize(width: w, height: 310)
         }
     }
 }
@@ -25,10 +25,14 @@ struct TranscriptBubble: View {
             case .compose:
                 SealedPoster()
             case .waiting(let friend):
-                SealedBubble(side: .sender(friend: friend), faces: model.sealedFaces)
+                SealedBubble(side: .sender(friend: friend))
             case .sealed:
-                SealedBubble(side: .receiver, faces: model.sealedFaces) { model.open() }
+                SealedBubble(side: .receiver) { model.open() }
                     .transition(.opacity)
+            case .unlocking(let friend):
+                SealedBubble(side: .unlocking(friend: friend))
+            case .unlock(let friend):
+                SealedBubble(side: .unlock(friend: friend)) { model.unlock() }
             case .scratch, .revealed:
                 if let content = model.content {
                     ScratchableReveal(content: content, scratching: model.phase == .scratch) {
@@ -47,7 +51,7 @@ struct TranscriptBubble: View {
 struct ScratchableReveal: View {
     var content: RevealContent
     var scratching: Bool
-    var globeSize: CGFloat = 206
+    var globeSize: CGFloat = 236
     var large = false
     var onComplete: () -> Void
 
@@ -56,7 +60,7 @@ struct ScratchableReveal: View {
             RevealedBubble(content: content, globeSize: globeSize)
             if scratching {
                 ScratchOverlay(friendName: content.friendName, flags: content.sharedFlags,
-                               brush: large ? 52 : 40, large: large, onComplete: onComplete)
+                               brush: large ? 52 : 42, large: large, onComplete: onComplete)
                     .transition(.opacity)
             }
         }

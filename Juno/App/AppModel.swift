@@ -90,6 +90,7 @@ final class AppModel {
                 globe.arcs.append(GlobeArc(id: "arc-friend-\(i)", from: crossings[i - 1].coordinate,
                                            to: c.coordinate, height: 0.2))
             }
+            HitchLogger.mark("stop \(i) \(c.place)")
             globe.plant(c.countryAlpha3)
             Haptics.drop()
             try? await Task.sleep(for: .seconds(step - (quick ? 0.1 : 0.38)))

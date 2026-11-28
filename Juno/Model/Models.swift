@@ -7,11 +7,14 @@ struct Friend: Identifiable, Hashable {
     var face: FaceStyle
     var crossings: Int
     var isYou = false
-    /// One of the 24 OnlyBills 3D faces ("pink-2"), imported from Art/faces.
+    /// Fallback 3D face ("teal-2") for people the art manifest doesn't list.
     var faceName: String
 
-    /// Asset catalog name; imported art wins over the drawn cartoon.
-    var faceAsset: String { "face-\(faceName)" }
+    /// Asset catalog name. "face-maya" comes from Art/manifest.json via
+    /// Tools/import_art.py; then the colour face; then the drawn cartoon.
+    var faceAsset: String {
+        ArtLibrary.image(named: "face-\(id)") != nil ? "face-\(id)" : "face-\(faceName)"
+    }
 }
 
 /// One place and time you and a friend were both at.

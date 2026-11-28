@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// The clay/foil scratch layer that sits over the revealed bubble. Rub it
-/// away with a finger: a soft-edged mask built from the stroke points, haptic
-/// grains tied to finger speed and fresh clay, crumbs that fly off. Past
-/// `threshold` cleared it finishes itself with a success haptic and a tiny
-/// burst of flags. Under Reduce Motion it is a single tap that fades.
+/// The clay scratch layer that sits over the revealed bubble. Rub it away
+/// with a finger: a soft-edged mask built from the stroke points and haptic
+/// grains tied to finger speed and fresh clay. Past `threshold` cleared it
+/// finishes itself with a success haptic and one small burst of flags.
+/// Under Reduce Motion it is a single tap that fades.
 struct ScratchOverlay: View {
     var friendName: String
     var flags: [String]
@@ -20,12 +20,10 @@ struct ScratchOverlay: View {
     @State private var cleared = Set<Int>()
     @State private var lastSample: CGPoint = .zero
     @State private var lastTime: Date = .now
-    @State private var crumbs: [Crumb] = []
     @State private var burst = 0
     @State private var done = false
     @State private var foilOpacity = 1.0
     @State private var haptics = ScratchHaptics()
-    @State private var rng = SeededRandom(seed: 9)
 
     private let columns = 18
 
@@ -33,16 +31,14 @@ struct ScratchOverlay: View {
         GeometryReader { geo in
             let size = geo.size
             ZStack {
-                ClayFoil(friendName: friendName, reduceMotion: reduceMotion, large: large,
-                         touched: !strokes.isEmpty)
+                ClayFoil(reduceMotion: reduceMotion, large: large)
                     .mask { ScratchMask(strokes: strokes, brush: brush) }
                     .opacity(foilOpacity)
                     .scaleEffect(done && !reduceMotion ? 1.05 : 1)
                     .contentShape(Rectangle())
                     .gesture(scratch(in: size), isEnabled: !reduceMotion && !done)
                     .onTapGesture { if reduceMotion { complete() } }
-                CrumbLayer(crumbs: crumbs)
-                FlagBurst(flags: flags, trigger: burst, count: large ? 22 : 14)
+                FlagBurst(flags: flags, trigger: burst)
             }
         }
         .onAppear { haptics.prepare() }
@@ -74,8 +70,6 @@ struct ScratchOverlay: View {
                 let speed = distance / dt
                 let fresh = clear(from: lastSample, to: p, in: size)
                 haptics.scratch(distance: distance, speed: speed, freshCells: fresh)
-                spawnCrumbs(at: p, heading: CGPoint(x: p.x - lastSample.x, y: p.y - lastSample.y),
-                            count: fresh > 0 ? min(4, 1 + fresh / 2) : (speed > 500 ? 1 : 0))
                 lastSample = p
                 lastTime = value.time
                 if fraction(in: size) >= threshold { complete() }
@@ -117,25 +111,6 @@ struct ScratchOverlay: View {
         return Double(cleared.count) / Double(columns * rows)
     }
 
-    private func spawnCrumbs(at p: CGPoint, heading: CGPoint, count: Int) {
-        guard count > 0 else { return }
-        let now = Date.now
-        crumbs.removeAll { now.timeIntervalSince($0.born) > 0.9 }
-        guard crumbs.count < 60 else { return }
-        let len = max(1, hypot(heading.x, heading.y))
-        for _ in 0..<count {
-            let spread = (rng.next() - 0.5) * 2.2
-            let base = Double(atan2(heading.y / len, heading.x / len)) + .pi + spread * 0.6
-            let speed = 60 + rng.next() * 140
-            crumbs.append(Crumb(origin: p,
-                                velocity: CGVector(dx: cos(base) * speed, dy: sin(base) * speed - 90),
-                                born: now,
-                                size: 2.5 + rng.next() * 4.5,
-                                spin: (rng.next() - 0.5) * 8,
-                                tone: rng.next()))
-        }
-    }
-
     private func complete() {
         guard !done else { return }
         done = true
@@ -143,8 +118,7 @@ struct ScratchOverlay: View {
         if !reduceMotion { burst += 1 }
         withAnimation(.easeOut(duration: reduceMotion ? 0.3 : 0.45)) { foilOpacity = 0 }
         Task {
-            try? await Task.sleep(for: .seconds(reduceMotion ? 0.35 : 1.5))
-            crumbs.removeAll()
+            try? await Task.sleep(for: .seconds(reduceMotion ? 0.35 : 1.3))
             onComplete()
         }
     }
@@ -181,124 +155,18 @@ struct ScratchMask: View {
 
 // MARK: - Foil
 
-/// Lilac plasticine with a pressed pattern of tiny planes, globes and locks,
-/// a soft sheen and an embossed label.
+/// Lilac plasticine and one quiet embossed word.
 struct ClayFoil: View {
-    var friendName: String
     var reduceMotion: Bool
     var large = false
-    var touched = false
 
     var body: some View {
         ZStack {
             ArtImage(art: .scratchClay, contentMode: .fill) { JM.Palette.lilac }
-            pattern
-            LinearGradient(colors: [.white.opacity(0.32), .clear, JM.Palette.lilacDeep.opacity(0.3)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            VStack(spacing: large ? 10 : 6) {
-                Image(systemName: reduceMotion ? "hand.tap.fill" : "hand.draw.fill")
-                    .font(.system(size: large ? 40 : 28, weight: .bold))
-                    .modifier(Nudge(active: !reduceMotion && !touched))
-                Text(reduceMotion ? "Tap to reveal" : "Scratch to reveal")
-                    .font(JM.rounded(large ? 30 : 22, .heavy))
-                Text("where you and \(friendName) crossed paths")
-                    .font(.system(size: large ? 16 : 12.5, weight: .semibold, design: .rounded))
-                    .opacity(0.8)
-                    .multilineTextAlignment(.center)
-            }
-            .foregroundStyle(JM.Palette.lilacDeep.mix(with: .black, by: 0.15))
-            .shadow(color: .white.opacity(0.7), radius: 0, x: -0.8, y: -0.8)
-            .shadow(color: JM.Palette.lilacDeep.opacity(0.5), radius: 0.5, x: 0.8, y: 1)
-            .padding(.horizontal, 20)
-            .opacity(touched ? 0.85 : 1)
+            Text(reduceMotion ? "tap to reveal" : "scratch")
+                .font(JM.rounded(large ? 30 : 22, .heavy))
+                .foregroundStyle(JM.Palette.lilacDeep)
+                .shadow(color: .white.opacity(0.6), radius: 0, x: -0.8, y: -0.8)
         }
-        .overlay {
-            Rectangle().strokeBorder(.white.opacity(0.35), lineWidth: 2).blur(radius: 1)
-        }
-    }
-
-    private var pattern: some View {
-        Canvas { ctx, size in
-            let symbols = ["airplane", "globe.europe.africa.fill", "lock.fill", "sparkle"]
-            let step: CGFloat = large ? 54 : 40
-            var row = 0
-            var y: CGFloat = step * 0.4
-            while y < size.height {
-                var x: CGFloat = (row % 2 == 0 ? 0.3 : 0.8) * step
-                var i = row
-                while x < size.width {
-                    let symbol = ctx.resolve(Image(systemName: symbols[i % symbols.count]))
-                    var c = ctx
-                    c.opacity = 0.13
-                    c.translateBy(x: x, y: y)
-                    c.rotate(by: .degrees(Double((i * 37) % 50) - 25))
-                    c.draw(symbol, in: CGRect(x: -7, y: -7, width: 14, height: 14))
-                    x += step
-                    i += 1
-                }
-                y += step * 0.8
-                row += 1
-            }
-        }
-        .foregroundStyle(JM.Palette.lilacDeep)
-        .accessibilityHidden(true)
-    }
-}
-
-/// A small side-to-side hint on the scratch hand, until the first touch.
-private struct Nudge: ViewModifier {
-    var active: Bool
-    func body(content: Content) -> some View {
-        if active {
-            content.phaseAnimator([0.0, -10, 10, 0]) { view, x in
-                view.offset(x: x).rotationEffect(.degrees(x * 0.8))
-            } animation: { x in
-                x == 0 ? .easeInOut(duration: 0.5).delay(0.8) : .easeInOut(duration: 0.28)
-            }
-        } else {
-            content
-        }
-    }
-}
-
-// MARK: - Crumbs
-
-struct Crumb {
-    var origin: CGPoint
-    var velocity: CGVector
-    var born: Date
-    var size: CGFloat
-    var spin: Double
-    var tone: Double
-}
-
-/// Little clay crumbs that fly off the finger and fall.
-struct CrumbLayer: View {
-    var crumbs: [Crumb]
-
-    var body: some View {
-        TimelineView(.animation(paused: crumbs.isEmpty)) { timeline in
-            Canvas { ctx, _ in
-                let now = timeline.date
-                for crumb in crumbs {
-                    let t = now.timeIntervalSince(crumb.born)
-                    guard t < 0.9 else { continue }
-                    let x = crumb.origin.x + crumb.velocity.dx * t
-                    let y = crumb.origin.y + crumb.velocity.dy * t + 0.5 * 900 * t * t
-                    var c = ctx
-                    c.opacity = max(0, 1 - t / 0.9)
-                    c.translateBy(x: x, y: y)
-                    c.rotate(by: .radians(crumb.spin * t))
-                    let s = crumb.size
-                    let rect = CGRect(x: -s / 2, y: -s * 0.4, width: s, height: s * 0.8)
-                    let colour = crumb.tone < 0.7 ? JM.Palette.lilac : JM.Palette.lilacDeep
-                    c.fill(Path(roundedRect: rect, cornerRadius: s * 0.35), with: .color(colour))
-                    c.fill(Path(ellipseIn: rect.insetBy(dx: s * 0.2, dy: s * 0.2).offsetBy(dx: -s * 0.1, dy: -s * 0.1)),
-                           with: .color(.white.opacity(0.35)))
-                }
-            }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }

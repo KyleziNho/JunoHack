@@ -19,6 +19,8 @@ struct JunoApp: App {
         WindowGroup {
             RootView(model: model)
                 .task {
+                    HitchLogger.shared.begin()
+                    HitchLogger.mark("root appeared")
                     // Optional `-demoDelay 2` gives a screen recorder time to start.
                     let args = ProcessInfo.processInfo.arguments
                     var delay = 0.6
