@@ -1,0 +1,385 @@
+{
+  "generator": "Google Gemini gemini-3-pro-image (generateContent, imageSize 1K)",
+  "generated": "2026-11-28",
+  "notes": "Paths are relative to Art/. Originals (and raw Vision cut-outs) are in Art/raw/ (gitignored). Prompts in PROMPTS.md.",
+  "crossings": [
+    {
+      "city": "Lisbon",
+      "you": "photos/crossing_lisbon.jpg",
+      "friend": "photos/crossing_lisbon_friend.jpg"
+    },
+    {
+      "city": "Paris",
+      "you": "photos/crossing_paris.jpg",
+      "friend": "photos/crossing_paris_friend.jpg"
+    },
+    {
+      "city": "Tokyo",
+      "you": "photos/crossing_tokyo.jpg",
+      "friend": "photos/crossing_tokyo_friend.jpg"
+    },
+    {
+      "city": "New York",
+      "you": "photos/crossing_newyork.jpg",
+      "friend": null
+    },
+    {
+      "city": "Barcelona",
+      "you": "photos/crossing_barcelona.jpg",
+      "friend": null
+    },
+    {
+      "city": "London",
+      "you": "photos/crossing_london.jpg",
+      "friend": null
+    },
+    {
+      "city": "Bali",
+      "you": "photos/crossing_bali.jpg",
+      "friend": "photos/crossing_bali_friend.jpg"
+    }
+  ],
+  "friends": [
+    {
+      "name": "You",
+      "avatar": "avatars/avatar_you.png",
+      "avatarSquare": "avatars/avatar_you_square.jpg"
+    },
+    {
+      "name": "Maya",
+      "avatar": "avatars/avatar_maya.png",
+      "avatarSquare": "avatars/avatar_maya_square.jpg"
+    },
+    {
+      "name": "Leo",
+      "avatar": "avatars/avatar_leo.png",
+      "avatarSquare": "avatars/avatar_leo_square.jpg"
+    },
+    {
+      "name": "Sofia",
+      "avatar": "avatars/avatar_sofia.png",
+      "avatarSquare": "avatars/avatar_sofia_square.jpg"
+    },
+    {
+      "name": "Kenji",
+      "avatar": "avatars/avatar_kenji.png",
+      "avatarSquare": "avatars/avatar_kenji_square.jpg"
+    }
+  ],
+  "assets": {
+    "crossing_lisbon": {
+      "file": "photos/crossing_lisbon.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_lisbon",
+      "city": "Lisbon",
+      "owner": "you"
+    },
+    "crossing_lisbon_friend": {
+      "file": "photos/crossing_lisbon_friend.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_lisbon_friend",
+      "city": "Lisbon",
+      "owner": "friend",
+      "note": "Same place, different angle: the friend's photo"
+    },
+    "crossing_paris": {
+      "file": "photos/crossing_paris.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_paris",
+      "city": "Paris",
+      "owner": "you"
+    },
+    "crossing_paris_friend": {
+      "file": "photos/crossing_paris_friend.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_paris_friend",
+      "city": "Paris",
+      "owner": "friend",
+      "note": "Same place, different angle: the friend's photo"
+    },
+    "crossing_tokyo": {
+      "file": "photos/crossing_tokyo.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_tokyo",
+      "city": "Tokyo",
+      "owner": "you"
+    },
+    "crossing_tokyo_friend": {
+      "file": "photos/crossing_tokyo_friend.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_tokyo_friend",
+      "city": "Tokyo",
+      "owner": "friend",
+      "note": "Same place, different angle: the friend's photo"
+    },
+    "crossing_newyork": {
+      "file": "photos/crossing_newyork.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_newyork",
+      "city": "New York",
+      "owner": "you"
+    },
+    "crossing_barcelona": {
+      "file": "photos/crossing_barcelona.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_barcelona",
+      "city": "Barcelona",
+      "owner": "you"
+    },
+    "crossing_london": {
+      "file": "photos/crossing_london.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_london",
+      "city": "London",
+      "owner": "you"
+    },
+    "crossing_bali": {
+      "file": "photos/crossing_bali.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_bali",
+      "city": "Bali",
+      "owner": "you"
+    },
+    "crossing_bali_friend": {
+      "file": "photos/crossing_bali_friend.jpg",
+      "kind": "crossingPhoto",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "crossing_bali_friend",
+      "city": "Bali",
+      "owner": "friend",
+      "note": "Same place, different angle: the friend's photo"
+    },
+    "avatar_you": {
+      "file": "avatars/avatar_you.png",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "avatar_you",
+      "friend": "You",
+      "note": "512px, circle-masked on transparent"
+    },
+    "avatar_you_square": {
+      "file": "avatars/avatar_you_square.jpg",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": false,
+      "source": "avatar_you",
+      "friend": "You",
+      "note": "512px square, full-bleed pastel background"
+    },
+    "avatar_maya": {
+      "file": "avatars/avatar_maya.png",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "avatar_maya",
+      "friend": "Maya",
+      "note": "512px, circle-masked on transparent"
+    },
+    "avatar_maya_square": {
+      "file": "avatars/avatar_maya_square.jpg",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": false,
+      "source": "avatar_maya",
+      "friend": "Maya",
+      "note": "512px square, full-bleed pastel background"
+    },
+    "avatar_leo": {
+      "file": "avatars/avatar_leo.png",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "avatar_leo",
+      "friend": "Leo",
+      "note": "512px, circle-masked on transparent"
+    },
+    "avatar_leo_square": {
+      "file": "avatars/avatar_leo_square.jpg",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": false,
+      "source": "avatar_leo",
+      "friend": "Leo",
+      "note": "512px square, full-bleed pastel background"
+    },
+    "avatar_sofia": {
+      "file": "avatars/avatar_sofia.png",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "avatar_sofia",
+      "friend": "Sofia",
+      "note": "512px, circle-masked on transparent"
+    },
+    "avatar_sofia_square": {
+      "file": "avatars/avatar_sofia_square.jpg",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": false,
+      "source": "avatar_sofia",
+      "friend": "Sofia",
+      "note": "512px square, full-bleed pastel background"
+    },
+    "avatar_kenji": {
+      "file": "avatars/avatar_kenji.png",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "source": "avatar_kenji",
+      "friend": "Kenji",
+      "note": "512px, circle-masked on transparent"
+    },
+    "avatar_kenji_square": {
+      "file": "avatars/avatar_kenji_square.jpg",
+      "kind": "avatar",
+      "width": 512,
+      "height": 512,
+      "transparent": false,
+      "source": "avatar_kenji",
+      "friend": "Kenji",
+      "note": "512px square, full-bleed pastel background"
+    },
+    "prop_plane": {
+      "file": "props/prop_plane.png",
+      "kind": "clayProp",
+      "width": 720,
+      "height": 720,
+      "transparent": true,
+      "source": "prop_plane",
+      "note": "Vision cut-out, 720px, no contact shadow (add in-app)"
+    },
+    "prop_pin": {
+      "file": "props/prop_pin.png",
+      "kind": "clayProp",
+      "width": 720,
+      "height": 720,
+      "transparent": true,
+      "source": "prop_pin",
+      "note": "Vision cut-out, 720px, no contact shadow (add in-app)"
+    },
+    "prop_camera": {
+      "file": "props/prop_camera.png",
+      "kind": "clayProp",
+      "width": 720,
+      "height": 720,
+      "transparent": true,
+      "source": "prop_camera",
+      "note": "Vision cut-out, 720px, no contact shadow (add in-app)"
+    },
+    "app_icon_globe_a": {
+      "file": "icons/app_icon_globe_a.png",
+      "kind": "appIcon",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "icon_globe_a",
+      "note": "Variant A: white + green dotted paths crossing with spark. Opaque, no alpha."
+    },
+    "app_icon_globe_b": {
+      "file": "icons/app_icon_globe_b.png",
+      "kind": "appIcon",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "icon_globe_b",
+      "note": "Variant B: bead paths ending in a paper plane and a pin. Opaque, no alpha."
+    },
+    "imessage_icon": {
+      "file": "icons/imessage_icon_1024x768.png",
+      "kind": "iMessageAppIcon",
+      "width": 1024,
+      "height": 768,
+      "transparent": false,
+      "source": "imessage_icon",
+      "note": "Messages extension icon master, 1024x768, opaque"
+    },
+    "envelope_sealed": {
+      "file": "imessage/envelope_sealed.png",
+      "kind": "iMessageProp",
+      "width": 720,
+      "height": 720,
+      "transparent": true,
+      "source": "envelope_sealed",
+      "note": "Sealed bubble, front view, transparent"
+    },
+    "envelope_sealed_tilt": {
+      "file": "imessage/envelope_sealed_tilt.png",
+      "kind": "iMessageProp",
+      "width": 720,
+      "height": 720,
+      "transparent": true,
+      "source": "envelope_sealed_tilt",
+      "note": "Tilted variant for the wobble, transparent"
+    },
+    "scratch_lilac": {
+      "file": "imessage/scratch_lilac.jpg",
+      "kind": "scratchTexture",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "scratch_lilac",
+      "seamless": true
+    },
+    "scratch_mint": {
+      "file": "imessage/scratch_mint.jpg",
+      "kind": "scratchTexture",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "scratch_mint",
+      "seamless": true
+    },
+    "paper_cream": {
+      "file": "textures/paper_cream.jpg",
+      "kind": "paperTexture",
+      "width": 1024,
+      "height": 1024,
+      "transparent": false,
+      "source": "paper_cream",
+      "seamless": true,
+      "note": "Stamp backs"
+    }
+  }
+}
