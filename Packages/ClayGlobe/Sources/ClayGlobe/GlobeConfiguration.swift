@@ -15,9 +15,17 @@ public struct GlobeConfiguration: Sendable, Equatable {
     /// `GlobeManager.focus(on:)`.
     public var autoTour: Bool
 
-    public init(holdsStill: Bool = false, showsUSStates: Bool = true, autoTour: Bool = true) {
+    /// Juno extension. A lightweight render for small embeds (an iMessage
+    /// bubble, a widget-sized card): quarter-resolution textures, a coarser
+    /// sphere, 30 fps, and no built-in camera control or squish, so touches
+    /// fall through to the host. Off by default.
+    public var compact: Bool
+
+    public init(holdsStill: Bool = false, showsUSStates: Bool = true, autoTour: Bool = true,
+                compact: Bool = false) {
         self.holdsStill = holdsStill
         self.showsUSStates = showsUSStates
         self.autoTour = autoTour
+        self.compact = compact
     }
 }

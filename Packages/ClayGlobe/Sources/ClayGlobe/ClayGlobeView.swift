@@ -26,7 +26,8 @@ public struct ClayGlobeView: View {
             arcs: manager.arcs,
             projection: manager.projection,
             focus: manager.focusRequest,
-            spinRequest: manager.spinRequest
+            spinRequest: manager.spinRequest,
+            glowing: manager.glowing
         )
     }
 }

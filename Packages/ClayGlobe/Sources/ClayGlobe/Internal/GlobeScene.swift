@@ -18,6 +18,8 @@ struct ClayGlobeSceneView: UIViewRepresentable {
     var projection: GlobeProjection? = nil
     var focus: GlobeFocus? = nil
     var spinRequest: Int = 0
+    /// Juno extension: countries that glow (see `GlobeManager.glowing`).
+    var glowing: Set<String> = []
 
     /// Camera distance for a globe about 88% of the view's width. The field
     /// of view is pinned to the horizontal axis, so this holds on any device.
@@ -39,10 +41,11 @@ struct ClayGlobeSceneView: UIViewRepresentable {
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
         view.backgroundColor = .clear
-        view.allowsCameraControl = true
+        view.allowsCameraControl = !configuration.compact
         view.defaultCameraController.interactionMode = .orbitTurntable
         view.defaultCameraController.inertiaEnabled = true
-        view.antialiasingMode = .multisampling4X
+        view.antialiasingMode = configuration.compact ? .multisampling2X : .multisampling4X
+        if configuration.compact { view.preferredFramesPerSecond = 30 }
         view.delegate = context.coordinator
         context.coordinator.view = view
 
@@ -59,7 +62,7 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         let sphere = SCNSphere(radius: 1)
         // Dense enough that the displacement-mapped countries read as raised
         // clay relief rather than a faceted blob.
-        sphere.segmentCount = 240
+        sphere.segmentCount = configuration.compact ? 96 : 240
         let globe = SCNNode(geometry: sphere)
         globe.name = "globe"
         // Plain ocean placeholder; the real texture renders off-main below.
@@ -114,6 +117,7 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         scene.rootNode.addChildNode(rig)
         context.coordinator.lightRig = rig
 
+        if !configuration.compact {
         let stopSpin = UIPanGestureRecognizer(target: context.coordinator,
                                               action: #selector(Coordinator.userGrabbedGlobe(_:)))
         stopSpin.cancelsTouchesInView = false
@@ -125,6 +129,7 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         squish.cancelsTouchesInView = false
         squish.delegate = context.coordinator
         view.addGestureRecognizer(squish)
+        }
 
         context.coordinator.globeNode = globe
         context.coordinator.projection = projection
@@ -134,6 +139,7 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         context.coordinator.lastVisited = visited
         context.coordinator.lastVisitedStates = visitedStates
         context.coordinator.lastStyle = style
+        context.coordinator.lastGlowing = glowing
         applyTexture(to: globe, coordinator: context.coordinator, newCodes: [], tourAll: true)
         return view
     }
@@ -156,7 +162,8 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         // Re-texture only when the visited sets or the style actually change.
         if context.coordinator.lastVisited != visited
             || context.coordinator.lastVisitedStates != visitedStates
-            || context.coordinator.lastStyle != style {
+            || context.coordinator.lastStyle != style
+            || context.coordinator.lastGlowing != glowing {
             let newCodes = visited.subtracting(context.coordinator.lastVisited)
             // Flags appearing for the first time (style just switched to
             // planted) get the full tour; otherwise only new countries do.
@@ -164,6 +171,7 @@ struct ClayGlobeSceneView: UIViewRepresentable {
             context.coordinator.lastVisited = visited
             context.coordinator.lastVisitedStates = visitedStates
             context.coordinator.lastStyle = style
+            context.coordinator.lastGlowing = glowing
             applyTexture(to: globe, coordinator: context.coordinator, newCodes: newCodes,
                          tourAll: firstPlanting)
         }
@@ -779,6 +787,9 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         let snapshot = visited
         let statesSnapshot = visitedStates
         let styleSnapshot = style
+        let glowSnapshot = glowing
+        let compact = configuration.compact
+        let breathes = !configuration.holdsStill
         coordinator.textureGeneration += 1
         let generation = coordinator.textureGeneration
         coordinator.renderTicket.bump(to: generation)
@@ -789,11 +800,20 @@ struct ClayGlobeSceneView: UIViewRepresentable {
             let started = Date()
             #endif
             let texture = atlas.globeTexture(visited: snapshot, visitedStates: statesSnapshot,
-                                             style: styleSnapshot)
+                                             style: styleSnapshot,
+                                             size: compact ? CGSize(width: 1024, height: 512)
+                                                 : CGSize(width: 4096, height: 2048))
             // A newer visited set arrived mid-render: don't spend the relief
             // pass on a texture that's already stale.
             guard ticket.isCurrent(generation) else { return }
-            let relief = atlas.reliefMaps(visited: snapshot, visitedStates: statesSnapshot)
+            let relief = atlas.reliefMaps(visited: snapshot, visitedStates: statesSnapshot,
+                                          size: compact ? CGSize(width: 512, height: 256)
+                                              : CGSize(width: 1024, height: 512))
+            // Juno extension: an emission map for glowing countries.
+            let glow = glowSnapshot.isEmpty ? nil
+                : atlas.glowTexture(codes: glowSnapshot,
+                                    size: compact ? CGSize(width: 512, height: 256)
+                                        : CGSize(width: 1024, height: 512))
             #if DEBUG
             print("[ClayGlobe] textures rendered in \(String(format: "%.2f", Date().timeIntervalSince(started)))s")
             #endif
@@ -835,6 +855,21 @@ struct ClayGlobeSceneView: UIViewRepresentable {
 
                 material.shaderModifiers = [.surface: Self.rimModifier]
                 node.geometry?.materials = [material]
+
+                // Juno extension: glowing countries breathe a soft green.
+                node.removeAction(forKey: "glow")
+                if let glow {
+                    material.emission.contents = glow
+                    material.emission.wrapS = .repeat
+                    material.emission.wrapT = .clamp
+                    material.emission.intensity = 0.9
+                    if breathes {
+                        node.runAction(.repeatForever(.customAction(duration: 2.4) { n, t in
+                            let phase = Double(t) / 2.4 * 2 * .pi
+                            n.geometry?.firstMaterial?.emission.intensity = CGFloat(0.75 + 0.35 * sin(phase))
+                        }), forKey: "glow")
+                    }
+                }
 
                 // The world is textured: grow it in with a bounce, then plant
                 // the flags into it.
@@ -967,6 +1002,7 @@ struct ClayGlobeSceneView: UIViewRepresentable {
         var lastVisited: Set<String> = []
         var lastVisitedStates: Set<String> = []
         var lastStyle: GlobeStyle = .clay
+        var lastGlowing: Set<String> = []
         var textureGeneration = 0
         /// Thread-safe mirror of `textureGeneration` for the render task.
         let renderTicket = RenderTicket()

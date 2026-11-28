@@ -43,6 +43,10 @@ public final class GlobeManager: ObservableObject {
     public let projection = GlobeProjection()
     /// The latest focus request (see `focus(on:)`).
     @Published public private(set) var focusRequest: GlobeFocus?
+    /// Juno extension. Countries whose clay glows softly (a green emission
+    /// that breathes slowly unless `configuration.holdsStill`). Independent of
+    /// `visited`: a glowing country does not need a flag.
+    @Published public var glowing: Set<String> = []
     /// Bumped by `resumeSpin()`.
     @Published public private(set) var spinRequest = 0
     private var focusSerial = 0

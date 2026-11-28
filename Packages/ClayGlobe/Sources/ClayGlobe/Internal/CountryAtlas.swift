@@ -780,6 +780,32 @@ nonisolated final class CountryAtlas: @unchecked Sendable {
         return image
     }
 
+    // MARK: - Juno extension: glow
+
+    /// Equirectangular emission map: the given countries in a bright
+    /// "crossed" green on black, haloed by a blur so the glow spills a little
+    /// past their coastlines. Small by design; emission is soft.
+    func glowTexture(codes: Set<String>, size: CGSize = CGSize(width: 1024, height: 512)) -> UIImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let green = UIColor(red: 0.18, green: 0.83, blue: 0.42, alpha: 1).cgColor
+        let lit = countries.filter { codes.contains($0.code) }
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
+            let cg = ctx.cgContext
+            cg.setFillColor(UIColor.black.cgColor)
+            cg.fill(CGRect(origin: .zero, size: size))
+            for country in lit {
+                Self.fillPiece(country.rings, color: green, in: cg, size: size)
+            }
+        }
+        guard let halo = Self.blur(image, radius: 3 * size.width / 1024) else { return image }
+        // Sharp pieces over their own halo.
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            halo.draw(in: CGRect(origin: .zero, size: size))
+            image.draw(in: CGRect(origin: .zero, size: size), blendMode: .screen, alpha: 1)
+        }
+    }
+
     // MARK: - Clay grain
 
     /// Tileable value noise: the fingerprint-and-thumb texture of worked
