@@ -1,7 +1,7 @@
 {
   "generator": "Google Gemini gemini-3-pro-image (generateContent, imageSize 1K)",
   "generated": "2026-11-28",
-  "notes": "Paths are relative to Art/. Originals (and raw Vision cut-outs) are in Art/raw/ (gitignored). Prompts in PROMPTS.md.",
+  "notes": "Paths are relative to Art/. All crossing photos are claymation dioramas to match ClayGlobe. Originals are in Art/raw/ (gitignored); the earlier photoreal photos are in Art/raw/photoreal/. Prompts in PROMPTS.md.",
   "crossings": [
     {
       "city": "Lisbon",
@@ -42,28 +42,23 @@
   "friends": [
     {
       "name": "You",
-      "avatar": "avatars/avatar_you.png",
-      "avatarSquare": "avatars/avatar_you_square.jpg"
+      "face": "faces/blue-1.png"
     },
     {
       "name": "Maya",
-      "avatar": "avatars/avatar_maya.png",
-      "avatarSquare": "avatars/avatar_maya_square.jpg"
+      "face": "faces/pink-2.png"
     },
     {
       "name": "Leo",
-      "avatar": "avatars/avatar_leo.png",
-      "avatarSquare": "avatars/avatar_leo_square.jpg"
+      "face": "faces/green-1.png"
     },
     {
       "name": "Sofia",
-      "avatar": "avatars/avatar_sofia.png",
-      "avatarSquare": "avatars/avatar_sofia_square.jpg"
+      "face": "faces/purple-3.png"
     },
     {
       "name": "Kenji",
-      "avatar": "avatars/avatar_kenji.png",
-      "avatarSquare": "avatars/avatar_kenji_square.jpg"
+      "face": "faces/orange-2.png"
     }
   ],
   "assets": {
@@ -75,7 +70,8 @@
       "transparent": false,
       "source": "crossing_lisbon",
       "city": "Lisbon",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_lisbon_friend": {
       "file": "photos/crossing_lisbon_friend.jpg",
@@ -86,6 +82,7 @@
       "source": "crossing_lisbon_friend",
       "city": "Lisbon",
       "owner": "friend",
+      "style": "claymation diorama",
       "note": "Same place, different angle: the friend's photo"
     },
     "crossing_paris": {
@@ -96,7 +93,8 @@
       "transparent": false,
       "source": "crossing_paris",
       "city": "Paris",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_paris_friend": {
       "file": "photos/crossing_paris_friend.jpg",
@@ -107,6 +105,7 @@
       "source": "crossing_paris_friend",
       "city": "Paris",
       "owner": "friend",
+      "style": "claymation diorama",
       "note": "Same place, different angle: the friend's photo"
     },
     "crossing_tokyo": {
@@ -117,7 +116,8 @@
       "transparent": false,
       "source": "crossing_tokyo",
       "city": "Tokyo",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_tokyo_friend": {
       "file": "photos/crossing_tokyo_friend.jpg",
@@ -128,6 +128,7 @@
       "source": "crossing_tokyo_friend",
       "city": "Tokyo",
       "owner": "friend",
+      "style": "claymation diorama",
       "note": "Same place, different angle: the friend's photo"
     },
     "crossing_newyork": {
@@ -138,7 +139,8 @@
       "transparent": false,
       "source": "crossing_newyork",
       "city": "New York",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_barcelona": {
       "file": "photos/crossing_barcelona.jpg",
@@ -148,7 +150,8 @@
       "transparent": false,
       "source": "crossing_barcelona",
       "city": "Barcelona",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_london": {
       "file": "photos/crossing_london.jpg",
@@ -158,7 +161,8 @@
       "transparent": false,
       "source": "crossing_london",
       "city": "London",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_bali": {
       "file": "photos/crossing_bali.jpg",
@@ -168,7 +172,8 @@
       "transparent": false,
       "source": "crossing_bali",
       "city": "Bali",
-      "owner": "you"
+      "owner": "you",
+      "style": "claymation diorama"
     },
     "crossing_bali_friend": {
       "file": "photos/crossing_bali_friend.jpg",
@@ -179,6 +184,7 @@
       "source": "crossing_bali_friend",
       "city": "Bali",
       "owner": "friend",
+      "style": "claymation diorama",
       "note": "Same place, different angle: the friend's photo"
     },
     "avatar_you": {
@@ -189,7 +195,8 @@
       "transparent": true,
       "source": "avatar_you",
       "friend": "You",
-      "note": "512px, circle-masked on transparent"
+      "note": "512px, circle-masked on transparent. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_you_square": {
       "file": "avatars/avatar_you_square.jpg",
@@ -199,7 +206,8 @@
       "transparent": false,
       "source": "avatar_you",
       "friend": "You",
-      "note": "512px square, full-bleed pastel background"
+      "note": "512px square, full-bleed pastel background. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_maya": {
       "file": "avatars/avatar_maya.png",
@@ -209,7 +217,8 @@
       "transparent": true,
       "source": "avatar_maya",
       "friend": "Maya",
-      "note": "512px, circle-masked on transparent"
+      "note": "512px, circle-masked on transparent. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_maya_square": {
       "file": "avatars/avatar_maya_square.jpg",
@@ -219,7 +228,8 @@
       "transparent": false,
       "source": "avatar_maya",
       "friend": "Maya",
-      "note": "512px square, full-bleed pastel background"
+      "note": "512px square, full-bleed pastel background. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_leo": {
       "file": "avatars/avatar_leo.png",
@@ -229,7 +239,8 @@
       "transparent": true,
       "source": "avatar_leo",
       "friend": "Leo",
-      "note": "512px, circle-masked on transparent"
+      "note": "512px, circle-masked on transparent. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_leo_square": {
       "file": "avatars/avatar_leo_square.jpg",
@@ -239,7 +250,8 @@
       "transparent": false,
       "source": "avatar_leo",
       "friend": "Leo",
-      "note": "512px square, full-bleed pastel background"
+      "note": "512px square, full-bleed pastel background. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_sofia": {
       "file": "avatars/avatar_sofia.png",
@@ -249,7 +261,8 @@
       "transparent": true,
       "source": "avatar_sofia",
       "friend": "Sofia",
-      "note": "512px, circle-masked on transparent"
+      "note": "512px, circle-masked on transparent. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_sofia_square": {
       "file": "avatars/avatar_sofia_square.jpg",
@@ -259,7 +272,8 @@
       "transparent": false,
       "source": "avatar_sofia",
       "friend": "Sofia",
-      "note": "512px square, full-bleed pastel background"
+      "note": "512px square, full-bleed pastel background. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_kenji": {
       "file": "avatars/avatar_kenji.png",
@@ -269,7 +283,8 @@
       "transparent": true,
       "source": "avatar_kenji",
       "friend": "Kenji",
-      "note": "512px, circle-masked on transparent"
+      "note": "512px, circle-masked on transparent. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "avatar_kenji_square": {
       "file": "avatars/avatar_kenji_square.jpg",
@@ -279,7 +294,8 @@
       "transparent": false,
       "source": "avatar_kenji",
       "friend": "Kenji",
-      "note": "512px square, full-bleed pastel background"
+      "note": "512px square, full-bleed pastel background. UNUSED: friends use OnlyBills faces in faces/",
+      "unused": true
     },
     "prop_plane": {
       "file": "props/prop_plane.png",
@@ -380,6 +396,49 @@
       "source": "paper_cream",
       "seamless": true,
       "note": "Stamp backs"
+    },
+    "face_you": {
+      "file": "faces/blue-1.png",
+      "kind": "friendFace",
+      "friend": "You",
+      "width": 360,
+      "height": 360,
+      "source": "OnlyBills 3D faces (copied by coordinator)"
+    },
+    "face_maya": {
+      "file": "faces/pink-2.png",
+      "kind": "friendFace",
+      "friend": "Maya",
+      "width": 360,
+      "height": 360,
+      "source": "OnlyBills 3D faces (copied by coordinator)"
+    },
+    "face_leo": {
+      "file": "faces/green-1.png",
+      "kind": "friendFace",
+      "friend": "Leo",
+      "width": 360,
+      "height": 360,
+      "source": "OnlyBills 3D faces (copied by coordinator)"
+    },
+    "face_sofia": {
+      "file": "faces/purple-3.png",
+      "kind": "friendFace",
+      "friend": "Sofia",
+      "width": 360,
+      "height": 360,
+      "source": "OnlyBills 3D faces (copied by coordinator)"
+    },
+    "face_kenji": {
+      "file": "faces/orange-2.png",
+      "kind": "friendFace",
+      "friend": "Kenji",
+      "width": 360,
+      "height": 360,
+      "source": "OnlyBills 3D faces (copied by coordinator)"
     }
-  }
+  },
+  "unused": [
+    "avatars/ (generated Gemini avatars; superseded by faces/)"
+  ]
 }

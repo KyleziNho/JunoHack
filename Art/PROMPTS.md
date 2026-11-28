@@ -2,86 +2,94 @@
 
 Model: `gemini-3-pro-image` via `generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent`, `responseModalities: [IMAGE]`, `imageConfig: {aspectRatio, imageSize: "1K"}`.
 
-Post-processing: photos cropped 3.5% per side (to remove film borders the model adds) and resized to 1024; avatars resized to 512 with a circle-masked PNG; props and envelopes cut out with Apple Vision `VNGenerateForegroundInstanceMaskRequest`, cropped, padded square, 720px; textures made seamless with a half-offset crossfade; PNGs compressed with pngquant (not the app icons).
+Post-processing: crossing photos saved as 1024px JPEG q84; avatars resized to 512 with a circle-masked PNG; props and envelopes cut out with Apple Vision `VNGenerateForegroundInstanceMaskRequest`, cropped, padded square, 720px; textures made seamless with a half-offset crossfade; PNGs compressed with pngquant (not the app icons).
 
-Style references: the other avatars used `avatar_maya` as a reference image; pin, camera, sealed envelope and the iMessage icon used `prop_plane`; the tilted envelope used `envelope_sealed`.
+Style references: crossing photos used `prop_camera` and `envelope_sealed` as material/colour references; the other avatars used `avatar_maya` as a reference image; pin, camera, sealed envelope and the iMessage icon used `prop_plane`; the tilted envelope used `envelope_sealed`.
 
-## crossing_lisbon
-Aspect 1:1
+## Crossing photos (claymation dioramas, current)
 
-```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a yellow vintage tram climbing a steep narrow cobbled street in Alfama, Lisbon, pastel facades with blue and white azulejo tiles, laundry hanging from wrought-iron balconies, late afternoon sun raking across the cobbles.
-```
+The photoreal first versions (Kodak Portra film prompt) are archived in Art/raw/photoreal/ and are no longer used.
 
-## crossing_lisbon_friend
-Aspect 1:1
+### crossing_lisbon
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: looking out from a Lisbon miradouro viewpoint over a jumble of terracotta rooftops and white houses down to the wide Tagus river, a church dome, a bougainvillea branch and the stone parapet of the viewpoint in the foreground, a tiny yellow tram far below, no people in the foreground, warm late afternoon haze.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a steep cobbled clay street in Lisbon with a yellow vintage tram climbing it, pastel houses covered in little blue and white clay tiles, tiny laundry hanging from empty balconies, nobody on the balconies, only one tiny figure on the pavement seen from behind walking away up the hill, late afternoon sun.
 ```
 
-## crossing_paris
-Aspect 1:1
+### crossing_lisbon_friend
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a Parisian cafe terrace on a Haussmann street corner, woven rattan chairs and small round marble tables, a cafe creme and a croissant on the nearest table, cream stone buildings with black iron balconies, the Eiffel Tower small and soft in the distance, autumn morning light and a few golden leaves.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a Lisbon viewpoint looking over a jumble of tiny terracotta clay rooftops and white houses down to a blue clay river, a church dome, a pink bougainvillea branch on the stone parapet in front, a tiny yellow tram far below.
 ```
 
-## crossing_paris_friend
-Aspect 1:1
+### crossing_paris
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: the Seine quayside in Paris at golden hour, dark green bouquiniste book stalls along the stone parapet, the arches of an old stone bridge, plane trees, a person seen from behind leaning on the wall far away.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a Paris cafe terrace in clay: little round tables and woven chairs, a tiny coffee cup and croissant on the nearest table, cream stone buildings with black balconies, the Eiffel Tower in the distance, a few golden autumn leaves, the cafe empty except for one tiny figure seen from behind walking away towards the tower.
 ```
 
-## crossing_tokyo
-Aspect 1:1
+### crossing_paris_friend
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a narrow Tokyo yokocho alley at dusk, glowing red and white paper lanterns, tiny izakaya fronts with noren curtains, steam rising from a grill, tangled overhead wires, a lone figure seen from behind walking away, wet ground reflecting the warm lights.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: the Seine quayside in Paris in clay at golden hour: dark green book-stall boxes along a stone wall, the arches of an old stone bridge over sky-blue water, plane trees, a tiny figure seen from behind leaning on the wall.
 ```
 
-## crossing_tokyo_friend
-Aspect 1:1
+### crossing_tokyo
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a high view down onto a huge Tokyo scramble crossing at blue hour, crowds of tiny umbrella-holding pedestrians far below, glowing city lights and long-exposure taillight streaks, tall buildings with soft bokeh lights, gentle rain.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a narrow Tokyo lantern alley at dusk in clay: glowing round red and white paper lanterns, tiny izakaya fronts with plain fabric curtains, a puff of clay steam from a grill, overhead wires, a tiny figure seen from behind walking away, warm glowing light against a dusky blue sky.
 ```
 
-## crossing_newyork
-Aspect 1:1
+### crossing_tokyo_friend
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a leafy West Village street in New York in autumn, red-brick brownstones with stoops and black zig-zag fire escapes, a yellow taxi passing, orange and gold trees, a person seen from behind walking away holding a coffee cup, low warm sun.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a high view down onto a big Tokyo scramble crossing in clay at blue hour: white zebra stripes, dozens of tiny figures with little round umbrellas, tiny clay cars with glowing lights, tall rounded buildings with glowing blank screens and windows.
 ```
 
-## crossing_barcelona
-Aspect 1:1
+### crossing_newyork
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: the curving colourful broken-tile mosaic bench at Park Guell in Barcelona, bright Mediterranean sun, palm trees, nobody sitting on the bench, the city spreading below to a hazy blue sea, the spires of the Sagrada Familia in the distance.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a leafy West Village street in New York in clay in autumn: red-brick brownstones with stoops and black zig-zag fire escapes, orange and gold round trees, a yellow taxi cab, a tiny figure seen from behind holding a coffee cup.
 ```
 
-## crossing_london
-Aspect 1:1
+### crossing_barcelona
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a red double-decker bus crossing Westminster Bridge in London, the Elizabeth Tower clock tower behind it, wet pavement after rain reflecting warm golden-hour light, a black cab, a person with an umbrella seen from behind.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: Park Guell in Barcelona in clay: the curving bench covered in colourful little broken-tile mosaic pieces in the foreground, round palm trees, the city below and the tall spires of the Sagrada Familia in the distance, a sky-blue sea, bright sunshine, the bench empty, only two tiny figures far away seen from behind looking at the view.
 ```
 
-## crossing_bali
-Aspect 1:1
+### crossing_london
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: lush green Bali rice terraces at Tegallalang in early morning, curving stepped paddies, tall coconut palms, soft mist in the valley, a tiny farmer in a conical hat far away in the fields.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: Westminster Bridge in London in clay after rain: a red double-decker bus, a black cab, the tall clock tower with a plain clock face behind, shiny wet road reflecting warm golden light, a tiny figure with an umbrella seen from behind.
 ```
 
-## crossing_bali_friend
-Aspect 1:1
+### crossing_bali
+Aspect 1:1, reference: prop_camera, envelope_sealed
 
 ```
-A candid travel snapshot on 35mm film, Kodak Portra 400 look: warm golden tones, soft natural grain, gentle halation, slightly lifted shadows, a faint vignette, casual imperfect framing like a real holiday photo, not a polished stock image. Few or no people; if any appear they are small distant figures seen from behind, naturally rendered, never with blurred or pixelated faces, no faces visible. No text, no readable signs, no logos, no watermark. Full-bleed image filling the entire frame: no black or white film border, no rounded frame, no frame edges, no sprocket holes. Any signs, destination boards or shop names are blank, blurred or too far away to read. Scene: a rope swing hanging from a palm tree over a quiet Bali beach at sunset, calm turquoise water, a wooden outrigger fishing boat pulled up on the sand, warm pink and orange sky, footprints in the sand.
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: lush green Bali rice terraces in clay in early morning: curving stepped paddies of sage-green clay with tiny shiny water, tall round coconut palms, soft mist, a tiny farmer in a conical hat far away.
 ```
+
+### crossing_bali_friend
+Aspect 1:1, reference: prop_camera, envelope_sealed
+
+```
+Use the attached images ONLY as a material and colour reference: the same soft matte plasticine clay, same pastel palette, same handmade feel. Do not include those objects. A handmade claymation miniature diorama, everything sculpted from soft matte plasticine modelling clay with visible thumbprints and tool marks, chunky rounded simplified shapes, cute and cosy. Palette: pastel sage green (#9FD9A8), sky blue (#8CC6FF), cream white, with warm accents of tangerine (#FF7A45) and soft butter yellow. Shot like a warm holiday snapshot taken inside this clay world: tilt-shift miniature look with shallow depth of field, soft warm golden light, gentle shadows. Tiny clay figures are allowed only seen from behind, no faces. Absolutely no text, letters, numbers or signs with writing anywhere. No border, no frame, full-bleed square image. Scene: a Bali beach at sunset in clay: a rope swing hanging from a leaning palm tree, calm turquoise water, a little wooden outrigger boat on the sand, a warm peach and tangerine sky, tiny footprints in the sand.
+```
+
+## Avatars (unused)
+
+Friends now use the OnlyBills faces in `faces/`. The prompts below made the unused `avatars/` files.
 
 ## avatar_you
 Aspect 1:1, reference: avatar_maya
