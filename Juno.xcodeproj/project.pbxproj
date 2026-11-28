@@ -1,0 +1,821 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		005BF729D9D3B1C40158CF49 /* JunoArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 51A1627429EDC92FF12D7460 /* JunoArt.xcassets */; };
+		017435E050957069A2AF4BE7 /* JunoCore in Frameworks */ = {isa = PBXBuildFile; productRef = B48FFDCFABA59124B6DB73DE /* JunoCore */; };
+		1898740E8DE02F03F6FAB974 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6461443659DB57E8FB64B498 /* OnboardingView.swift */; };
+		202BD937270CC266951C6E03 /* FriendPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0FF3540CE51786B11D20AEF /* FriendPickerView.swift */; };
+		2177FDFB65EF262F51CA87EE /* BubbleImages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A1839B2648DA746ED9F548 /* BubbleImages.swift */; };
+		26957FBF2668A593294698AF /* DemoDirector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3244C8EA925427A7A9DA113D /* DemoDirector.swift */; };
+		34A56DCA165A8D5F5F3EC1B7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EDE711C6804FE72508EEF8C /* Assets.xcassets */; };
+		39B32FA7CC193263AD4C2EB4 /* ArtLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83194CA57555D5041E23B50F /* ArtLibrary.swift */; };
+		3C3B9C47C8F4843BCF1617B7 /* ClayGlobe in Frameworks */ = {isa = PBXBuildFile; productRef = AD776BD5D831CF9FF596EEF2 /* ClayGlobe */; };
+		3C96922A35FE8560976B6A26 /* PhotoSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AE675F6370AA0F125BC3EB /* PhotoSync.swift */; };
+		3E1CA5059349673B982020E7 /* MessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CACC244483A6FE20C6C453D4 /* MessagesViewController.swift */; };
+		4279B826D1839954E8B792D0 /* JunoArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 51A1627429EDC92FF12D7460 /* JunoArt.xcassets */; };
+		4565696563FF2D67AF5A0C60 /* RevealContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6A99C19EA62F56FB8A4861 /* RevealContent.swift */; };
+		4CED92AB1567C2AAFCD737A3 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE27F9D7CF26CEDA7E644830 /* RootView.swift */; };
+		56AEF717767F3A941469D4D2 /* MessagesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE90F1E74A32702EC1375A24 /* MessagesModel.swift */; };
+		76F466292B5D822B3FC51724 /* JunoMessages.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 924E67168036BB4F95AB550C /* JunoMessages.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8551A8718D35074EF92C31A5 /* CaveatBrush-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1A35AF63E20EAB68C0B74641 /* CaveatBrush-Regular.ttf */; };
+		8BB2B590F44CE49CD88F002C /* SealedBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0121E52CC673A7E9E7DF61 /* SealedBubble.swift */; };
+		8CBCD4A69699B21E16A92040 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0EC2C7BEDE22DB5009D7B8 /* AppModel.swift */; };
+		8EBB8A536DB2BE5145ED7804 /* ArtLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6786BD6125A6310FD87B155A /* ArtLookup.swift */; };
+		8F1C79D16B875262C2100E92 /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65134BA0E708FA4180CF55BE /* Glass.swift */; };
+		939CF12A02E6E71271CFA7D5 /* GlobeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA59AF7BF8D6F247EE5B4C43 /* GlobeScreen.swift */; };
+		950AFE85F98F0DCAF0A204D4 /* DemoSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9FE280D82A0DE940CB3F73C /* DemoSettings.swift */; };
+		98CDB4B180578B0F838F1C44 /* ClayGlobe in Frameworks */ = {isa = PBXBuildFile; productRef = AAA2BD2A0C5ADAB27C92DB1C /* ClayGlobe */; };
+		9F29A894E286E9CA4EED1350 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5C988F1D14DAA87C2C6AAC9 /* MockData.swift */; };
+		A187CBAFB8BBAECC1D5B7785 /* StampShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90D252798CBB383C9E9BF069 /* StampShape.swift */; };
+		A42E3D3EE619D3E8C8D9A278 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0445E73452B441E8CDB8556B /* Theme.swift */; };
+		B8720B0CF923A7521EF41484 /* OFL-CaveatBrush.txt in Resources */ = {isa = PBXBuildFile; fileRef = B84A4A9ADDBF7E83A6FACE04 /* OFL-CaveatBrush.txt */; };
+		C05831F5C3485E4DF4D98ACC /* ScanningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4D5317BE2D0408D41A77A5 /* ScanningView.swift */; };
+		C0B30D708ECB2FE6F89A06A1 /* JunoCore in Frameworks */ = {isa = PBXBuildFile; productRef = EBF3F8E9F0478E1C400CAE1F /* JunoCore */; };
+		C531896DE5AFF7F2E116B5BE /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFB7529534D8DE55E0EE0777 /* Models.swift */; };
+		CD9EBCF6614ADE28A51790FE /* JunoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9F1AC3F8EC1C587A23A5E0 /* JunoApp.swift */; };
+		CDC2C93ADC0E086789E2DEC6 /* Faces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6078BD91B6A63A9E93B8DFB5 /* Faces.swift */; };
+		CED6CD7B6B5BD337013680E1 /* GreenGlassPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 643AE8CFE6EDE07CF5A6A622 /* GreenGlassPill.swift */; };
+		D0AFCA7D9B16F2CA140E6706 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9E62EBFCE638BF06EEFA2EC /* Haptics.swift */; };
+		D24B5924143DBA28918CBA90 /* CrossingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4610A6541A2F2EA50FA379D1 /* CrossingDetailView.swift */; };
+		D9258141888228926B1F1DE1 /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F0E795D5DC10688216DF12 /* ShareCard.swift */; };
+		E37D171759994D204622A9AC /* Stamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9697B6F54D7982B0F0EF85 /* Stamp.swift */; };
+		EA4FB4E23A23133BD0185F80 /* PassportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F713C7540B06F7DDC0DF6CBC /* PassportView.swift */; };
+		EE338357ACBE352842A92FBF /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0AFEFCC4977E62E0BEA276 /* Motion.swift */; };
+		F17DFE5BA0F6C9CDF2219B8C /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ADDBABA7BF1131F0BA6B42C /* Tokens.swift */; };
+		F70E8669D7E5771DCF3D5BED /* Messages.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB4CF7B71CFC8242244C3637 /* Messages.framework */; };
+		FFB5099700337FF14E0D3B6B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = D546AB423F8FFBEB7BE84523 /* Components.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		572E46BEDE95D28A6AF56794 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B95A85D1E3311A804A9DBC08 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EE3BF999552C467455423BCC;
+			remoteInfo = JunoMessages;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F8B1045E994AEEA3647D61EC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				76F466292B5D822B3FC51724 /* JunoMessages.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0445E73452B441E8CDB8556B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		055DAF2CB9425C9110E2944B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0C0AFEFCC4977E62E0BEA276 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		0F3FE33C2FDB4F0F208329EE /* Juno.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Juno.entitlements; sourceTree = "<group>"; };
+		1A0121E52CC673A7E9E7DF61 /* SealedBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SealedBubble.swift; sourceTree = "<group>"; };
+		1A35AF63E20EAB68C0B74641 /* CaveatBrush-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CaveatBrush-Regular.ttf"; sourceTree = "<group>"; };
+		1C0EC2C7BEDE22DB5009D7B8 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		1F9F1AC3F8EC1C587A23A5E0 /* JunoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JunoApp.swift; sourceTree = "<group>"; };
+		2CB59AE5F6E9D02A1D8CD15A /* JunoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = JunoCore; path = Packages/JunoCore; sourceTree = SOURCE_ROOT; };
+		3244C8EA925427A7A9DA113D /* DemoDirector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDirector.swift; sourceTree = "<group>"; };
+		4610A6541A2F2EA50FA379D1 /* CrossingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossingDetailView.swift; sourceTree = "<group>"; };
+		51A1627429EDC92FF12D7460 /* JunoArt.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = JunoArt.xcassets; sourceTree = "<group>"; };
+		5695F8F7162AA39F22EF81B4 /* JunoMessages.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JunoMessages.entitlements; sourceTree = "<group>"; };
+		59A1839B2648DA746ED9F548 /* BubbleImages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleImages.swift; sourceTree = "<group>"; };
+		6078BD91B6A63A9E93B8DFB5 /* Faces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Faces.swift; sourceTree = "<group>"; };
+		643AE8CFE6EDE07CF5A6A622 /* GreenGlassPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreenGlassPill.swift; sourceTree = "<group>"; };
+		6461443659DB57E8FB64B498 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		65134BA0E708FA4180CF55BE /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
+		6786BD6125A6310FD87B155A /* ArtLookup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtLookup.swift; sourceTree = "<group>"; };
+		69F0E795D5DC10688216DF12 /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
+		7ADDBABA7BF1131F0BA6B42C /* Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tokens.swift; sourceTree = "<group>"; };
+		8285F39F0D28BCD46C703A43 /* ClayGlobe */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ClayGlobe; path = Packages/ClayGlobe; sourceTree = SOURCE_ROOT; };
+		83194CA57555D5041E23B50F /* ArtLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtLibrary.swift; sourceTree = "<group>"; };
+		8EDE711C6804FE72508EEF8C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		90D252798CBB383C9E9BF069 /* StampShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StampShape.swift; sourceTree = "<group>"; };
+		924E67168036BB4F95AB550C /* JunoMessages.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JunoMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1AE675F6370AA0F125BC3EB /* PhotoSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSync.swift; sourceTree = "<group>"; };
+		A5C988F1D14DAA87C2C6AAC9 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		AE27F9D7CF26CEDA7E644830 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B0FF3540CE51786B11D20AEF /* FriendPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendPickerView.swift; sourceTree = "<group>"; };
+		B84A4A9ADDBF7E83A6FACE04 /* OFL-CaveatBrush.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-CaveatBrush.txt"; sourceTree = "<group>"; };
+		BB4CF7B71CFC8242244C3637 /* Messages.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Messages.framework; path = System/Library/Frameworks/Messages.framework; sourceTree = SDKROOT; };
+		C2E52695EEC6383D236C3553 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C997D46C969CE61BAD70FDAD /* Juno.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Juno.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9E62EBFCE638BF06EEFA2EC /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		CACC244483A6FE20C6C453D4 /* MessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		CB9697B6F54D7982B0F0EF85 /* Stamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stamp.swift; sourceTree = "<group>"; };
+		CFB7529534D8DE55E0EE0777 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		D546AB423F8FFBEB7BE84523 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		DA4D5317BE2D0408D41A77A5 /* ScanningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanningView.swift; sourceTree = "<group>"; };
+		DA59AF7BF8D6F247EE5B4C43 /* GlobeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeScreen.swift; sourceTree = "<group>"; };
+		DE90F1E74A32702EC1375A24 /* MessagesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesModel.swift; sourceTree = "<group>"; };
+		F713C7540B06F7DDC0DF6CBC /* PassportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassportView.swift; sourceTree = "<group>"; };
+		F9FE280D82A0DE940CB3F73C /* DemoSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoSettings.swift; sourceTree = "<group>"; };
+		FE6A99C19EA62F56FB8A4861 /* RevealContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealContent.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4335298978786F981AB4D40D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98CDB4B180578B0F838F1C44 /* ClayGlobe in Frameworks */,
+				017435E050957069A2AF4BE7 /* JunoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881CB034005A22FC35C463EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C3B9C47C8F4843BCF1617B7 /* ClayGlobe in Frameworks */,
+				C0B30D708ECB2FE6F89A06A1 /* JunoCore in Frameworks */,
+				F70E8669D7E5771DCF3D5BED /* Messages.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		051D421CEBAC5D2FE7F23F57 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				6786BD6125A6310FD87B155A /* ArtLookup.swift */,
+				C9E62EBFCE638BF06EEFA2EC /* Haptics.swift */,
+				0445E73452B441E8CDB8556B /* Theme.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		25FE822C7233C46FBB6766E8 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				83194CA57555D5041E23B50F /* ArtLibrary.swift */,
+				6078BD91B6A63A9E93B8DFB5 /* Faces.swift */,
+				65134BA0E708FA4180CF55BE /* Glass.swift */,
+				643AE8CFE6EDE07CF5A6A622 /* GreenGlassPill.swift */,
+				0C0AFEFCC4977E62E0BEA276 /* Motion.swift */,
+				CB9697B6F54D7982B0F0EF85 /* Stamp.swift */,
+				90D252798CBB383C9E9BF069 /* StampShape.swift */,
+				7ADDBABA7BF1131F0BA6B42C /* Tokens.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		294F8880DF88609039E4ED4B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C997D46C969CE61BAD70FDAD /* Juno.app */,
+				924E67168036BB4F95AB550C /* JunoMessages.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2A8F0275D10B44C5A9C6D00D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8285F39F0D28BCD46C703A43 /* ClayGlobe */,
+				2CB59AE5F6E9D02A1D8CD15A /* JunoCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		3B03BFB4CC10F27DFBFC1A6D /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				F713C7540B06F7DDC0DF6CBC /* PassportView.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		5BC23780769D29FF4F3AFC72 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1C0EC2C7BEDE22DB5009D7B8 /* AppModel.swift */,
+				1F9F1AC3F8EC1C587A23A5E0 /* JunoApp.swift */,
+				AE27F9D7CF26CEDA7E644830 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6032298F3DE780D3F1E3E3B3 /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				3244C8EA925427A7A9DA113D /* DemoDirector.swift */,
+			);
+			path = Demo;
+			sourceTree = "<group>";
+		};
+		6A65877B827175D131B6EDD8 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				6461443659DB57E8FB64B498 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		6C3CA96D5AA8A5146D954FC2 /* Juno */ = {
+			isa = PBXGroup;
+			children = (
+				C2E52695EEC6383D236C3553 /* Info.plist */,
+				0F3FE33C2FDB4F0F208329EE /* Juno.entitlements */,
+				5BC23780769D29FF4F3AFC72 /* App */,
+				6032298F3DE780D3F1E3E3B3 /* Demo */,
+				25FE822C7233C46FBB6766E8 /* Design */,
+				CC7A798E62D7BC0942E18A9E /* Features */,
+				EC520E4017FBEFE18AC24B63 /* Model */,
+				7AC4819F40F89444506CA170 /* Resources */,
+			);
+			path = Juno;
+			sourceTree = "<group>";
+		};
+		7451CBD72B666D1772D554B6 /* FriendPicker */ = {
+			isa = PBXGroup;
+			children = (
+				B0FF3540CE51786B11D20AEF /* FriendPickerView.swift */,
+			);
+			path = FriendPicker;
+			sourceTree = "<group>";
+		};
+		7A868EAB2E2D4E3AF0A48BE6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D546AB423F8FFBEB7BE84523 /* Components.swift */,
+				1A0121E52CC673A7E9E7DF61 /* SealedBubble.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7AC4819F40F89444506CA170 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8EDE711C6804FE72508EEF8C /* Assets.xcassets */,
+				A2698C3455C9E331255BA5AA /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		80A1C04F4D45A136A68D69B8 = {
+			isa = PBXGroup;
+			children = (
+				6C3CA96D5AA8A5146D954FC2 /* Juno */,
+				B75EEAEAC555E242E4935C86 /* JunoMessages */,
+				2A8F0275D10B44C5A9C6D00D /* Packages */,
+				ED762469DE57B4AA13548769 /* Shared */,
+				BD12660136263D20DFA36234 /* Frameworks */,
+				294F8880DF88609039E4ED4B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9E5A9B2380BC272E911FAD9E /* Scanning */ = {
+			isa = PBXGroup;
+			children = (
+				DA4D5317BE2D0408D41A77A5 /* ScanningView.swift */,
+			);
+			path = Scanning;
+			sourceTree = "<group>";
+		};
+		A2698C3455C9E331255BA5AA /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				1A35AF63E20EAB68C0B74641 /* CaveatBrush-Regular.ttf */,
+				B84A4A9ADDBF7E83A6FACE04 /* OFL-CaveatBrush.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		AB346217667AD201E99EA113 /* Globe */ = {
+			isa = PBXGroup;
+			children = (
+				DA59AF7BF8D6F247EE5B4C43 /* GlobeScreen.swift */,
+			);
+			path = Globe;
+			sourceTree = "<group>";
+		};
+		B75EEAEAC555E242E4935C86 /* JunoMessages */ = {
+			isa = PBXGroup;
+			children = (
+				055DAF2CB9425C9110E2944B /* Info.plist */,
+				5695F8F7162AA39F22EF81B4 /* JunoMessages.entitlements */,
+				CACC244483A6FE20C6C453D4 /* MessagesViewController.swift */,
+				DCA868622D3521E23E7388C0 /* Model */,
+				051D421CEBAC5D2FE7F23F57 /* Support */,
+				7A868EAB2E2D4E3AF0A48BE6 /* Views */,
+			);
+			path = JunoMessages;
+			sourceTree = "<group>";
+		};
+		BD12660136263D20DFA36234 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BB4CF7B71CFC8242244C3637 /* Messages.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C5E856A90C9A7912E879BE24 /* ShareCard */ = {
+			isa = PBXGroup;
+			children = (
+				69F0E795D5DC10688216DF12 /* ShareCard.swift */,
+			);
+			path = ShareCard;
+			sourceTree = "<group>";
+		};
+		CC7A798E62D7BC0942E18A9E /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				3B03BFB4CC10F27DFBFC1A6D /* Calendar */,
+				D86B4D0FB709C006555ECE73 /* CrossingDetail */,
+				7451CBD72B666D1772D554B6 /* FriendPicker */,
+				AB346217667AD201E99EA113 /* Globe */,
+				6A65877B827175D131B6EDD8 /* Onboarding */,
+				9E5A9B2380BC272E911FAD9E /* Scanning */,
+				C5E856A90C9A7912E879BE24 /* ShareCard */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		D86B4D0FB709C006555ECE73 /* CrossingDetail */ = {
+			isa = PBXGroup;
+			children = (
+				4610A6541A2F2EA50FA379D1 /* CrossingDetailView.swift */,
+			);
+			path = CrossingDetail;
+			sourceTree = "<group>";
+		};
+		DCA868622D3521E23E7388C0 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				59A1839B2648DA746ED9F548 /* BubbleImages.swift */,
+				F9FE280D82A0DE940CB3F73C /* DemoSettings.swift */,
+				DE90F1E74A32702EC1375A24 /* MessagesModel.swift */,
+				FE6A99C19EA62F56FB8A4861 /* RevealContent.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		EC520E4017FBEFE18AC24B63 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				A5C988F1D14DAA87C2C6AAC9 /* MockData.swift */,
+				CFB7529534D8DE55E0EE0777 /* Models.swift */,
+				A1AE675F6370AA0F125BC3EB /* PhotoSync.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		ED762469DE57B4AA13548769 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				51A1627429EDC92FF12D7460 /* JunoArt.xcassets */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1139C0F3E40DF3A64F23E652 /* Juno */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1FD640A1C13106CCD7F921B /* Build configuration list for PBXNativeTarget "Juno" */;
+			buildPhases = (
+				248F98CB4E4D1749698C18A9 /* Sources */,
+				1090E34C904CC09556FC6178 /* Resources */,
+				4335298978786F981AB4D40D /* Frameworks */,
+				F8B1045E994AEEA3647D61EC /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				39383E751B74874AAEC87F6C /* PBXTargetDependency */,
+			);
+			name = Juno;
+			packageProductDependencies = (
+				AAA2BD2A0C5ADAB27C92DB1C /* ClayGlobe */,
+				B48FFDCFABA59124B6DB73DE /* JunoCore */,
+			);
+			productName = Juno;
+			productReference = C997D46C969CE61BAD70FDAD /* Juno.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EE3BF999552C467455423BCC /* JunoMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8AF8F21948EBAE5E6FDEA40 /* Build configuration list for PBXNativeTarget "JunoMessages" */;
+			buildPhases = (
+				2EA29C3DE6F2414FDDF38AD5 /* Sources */,
+				72CE17D9CDB50DA016149DAD /* Resources */,
+				881CB034005A22FC35C463EB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JunoMessages;
+			packageProductDependencies = (
+				AD776BD5D831CF9FF596EEF2 /* ClayGlobe */,
+				EBF3F8E9F0478E1C400CAE1F /* JunoCore */,
+			);
+			productName = JunoMessages;
+			productReference = 924E67168036BB4F95AB550C /* JunoMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B95A85D1E3311A804A9DBC08 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1139C0F3E40DF3A64F23E652 = {
+						ProvisioningStyle = Automatic;
+					};
+					EE3BF999552C467455423BCC = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A89006CC560C4D8F7BFD7C6B /* Build configuration list for PBXProject "Juno" */;
+			developmentRegion = "en-GB";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"en-GB",
+			);
+			mainGroup = 80A1C04F4D45A136A68D69B8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E69587996CF8EDE940777518 /* XCLocalSwiftPackageReference "Packages/ClayGlobe" */,
+				6A518E6F997C625FB1109E00 /* XCLocalSwiftPackageReference "Packages/JunoCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 294F8880DF88609039E4ED4B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1139C0F3E40DF3A64F23E652 /* Juno */,
+				EE3BF999552C467455423BCC /* JunoMessages */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1090E34C904CC09556FC6178 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				34A56DCA165A8D5F5F3EC1B7 /* Assets.xcassets in Resources */,
+				8551A8718D35074EF92C31A5 /* CaveatBrush-Regular.ttf in Resources */,
+				4279B826D1839954E8B792D0 /* JunoArt.xcassets in Resources */,
+				B8720B0CF923A7521EF41484 /* OFL-CaveatBrush.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		72CE17D9CDB50DA016149DAD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				005BF729D9D3B1C40158CF49 /* JunoArt.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		248F98CB4E4D1749698C18A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CBCD4A69699B21E16A92040 /* AppModel.swift in Sources */,
+				39B32FA7CC193263AD4C2EB4 /* ArtLibrary.swift in Sources */,
+				D24B5924143DBA28918CBA90 /* CrossingDetailView.swift in Sources */,
+				26957FBF2668A593294698AF /* DemoDirector.swift in Sources */,
+				CDC2C93ADC0E086789E2DEC6 /* Faces.swift in Sources */,
+				202BD937270CC266951C6E03 /* FriendPickerView.swift in Sources */,
+				8F1C79D16B875262C2100E92 /* Glass.swift in Sources */,
+				939CF12A02E6E71271CFA7D5 /* GlobeScreen.swift in Sources */,
+				CED6CD7B6B5BD337013680E1 /* GreenGlassPill.swift in Sources */,
+				CD9EBCF6614ADE28A51790FE /* JunoApp.swift in Sources */,
+				9F29A894E286E9CA4EED1350 /* MockData.swift in Sources */,
+				C531896DE5AFF7F2E116B5BE /* Models.swift in Sources */,
+				EE338357ACBE352842A92FBF /* Motion.swift in Sources */,
+				1898740E8DE02F03F6FAB974 /* OnboardingView.swift in Sources */,
+				EA4FB4E23A23133BD0185F80 /* PassportView.swift in Sources */,
+				3C96922A35FE8560976B6A26 /* PhotoSync.swift in Sources */,
+				4CED92AB1567C2AAFCD737A3 /* RootView.swift in Sources */,
+				C05831F5C3485E4DF4D98ACC /* ScanningView.swift in Sources */,
+				D9258141888228926B1F1DE1 /* ShareCard.swift in Sources */,
+				E37D171759994D204622A9AC /* Stamp.swift in Sources */,
+				A187CBAFB8BBAECC1D5B7785 /* StampShape.swift in Sources */,
+				F17DFE5BA0F6C9CDF2219B8C /* Tokens.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2EA29C3DE6F2414FDDF38AD5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EBB8A536DB2BE5145ED7804 /* ArtLookup.swift in Sources */,
+				2177FDFB65EF262F51CA87EE /* BubbleImages.swift in Sources */,
+				FFB5099700337FF14E0D3B6B /* Components.swift in Sources */,
+				950AFE85F98F0DCAF0A204D4 /* DemoSettings.swift in Sources */,
+				D0AFCA7D9B16F2CA140E6706 /* Haptics.swift in Sources */,
+				56AEF717767F3A941469D4D2 /* MessagesModel.swift in Sources */,
+				3E1CA5059349673B982020E7 /* MessagesViewController.swift in Sources */,
+				4565696563FF2D67AF5A0C60 /* RevealContent.swift in Sources */,
+				8BB2B590F44CE49CD88F002C /* SealedBubble.swift in Sources */,
+				A42E3D3EE619D3E8C8D9A278 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		39383E751B74874AAEC87F6C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EE3BF999552C467455423BCC /* JunoMessages */;
+			targetProxy = 572E46BEDE95D28A6AF56794 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1ACE715CF2F3334DA9E64027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Juno/Juno.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Juno/Info.plist;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.juno.prototype;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5E523BD4F619CBA7DBC67006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = JunoMessages/JunoMessages.entitlements;
+				INFOPLIST_FILE = JunoMessages/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.juno.prototype.messages;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7BBEFA035FE44C4D588CC17A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AF838995D9AE686B36401342 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Juno/Juno.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Juno/Info.plist;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.juno.prototype;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F4C868D72D65A9FBD96B2AC0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = JunoMessages/JunoMessages.entitlements;
+				INFOPLIST_FILE = JunoMessages/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.juno.prototype.messages;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FAB03D6D1548754BAAD293FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A89006CC560C4D8F7BFD7C6B /* Build configuration list for PBXProject "Juno" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FAB03D6D1548754BAAD293FF /* Debug */,
+				7BBEFA035FE44C4D588CC17A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B8AF8F21948EBAE5E6FDEA40 /* Build configuration list for PBXNativeTarget "JunoMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E523BD4F619CBA7DBC67006 /* Debug */,
+				F4C868D72D65A9FBD96B2AC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E1FD640A1C13106CCD7F921B /* Build configuration list for PBXNativeTarget "Juno" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1ACE715CF2F3334DA9E64027 /* Debug */,
+				AF838995D9AE686B36401342 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6A518E6F997C625FB1109E00 /* XCLocalSwiftPackageReference "Packages/JunoCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/JunoCore;
+		};
+		E69587996CF8EDE940777518 /* XCLocalSwiftPackageReference "Packages/ClayGlobe" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ClayGlobe;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AAA2BD2A0C5ADAB27C92DB1C /* ClayGlobe */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ClayGlobe;
+		};
+		AD776BD5D831CF9FF596EEF2 /* ClayGlobe */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ClayGlobe;
+		};
+		B48FFDCFABA59124B6DB73DE /* JunoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JunoCore;
+		};
+		EBF3F8E9F0478E1C400CAE1F /* JunoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = JunoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B95A85D1E3311A804A9DBC08 /* Project object */;
+}
